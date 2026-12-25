@@ -10,22 +10,15 @@ Getting around outdoors on Indian streets is hard if you can't see vehicles, ped
 
 ## Computer vision (my part)
 
-I handled the computer vision side, from collecting the data to training the detection model. The data was collected in Roboflow, alongside open source material from Kaggle. The final run in our files (`train3`) used YOLOv8n for 50 epochs at 640 px with a batch size of 16. The datasets and weights aren't included in this repo.
+I handled the computer vision side, from collecting the data to training the detection model. The data was collected in Roboflow, alongside open source material from Kaggle. Training runs are in `trained_models/`. The final run (`train3`) used YOLOv8n for 50 epochs at 640 px with a batch size of 16, and its results and weights are in that folder. The datasets are too large for this repo.
 
 ## Voice and directions
 
-`voice_navigation.py`, taken from our team notebook, covers:
-
-- records a spoken destination and transcribes it with Whisper
-- finds an approximate current location from the IP address
-- requests walking directions from a maps API
-- turns text into speech with gTTS
-
-Set your own maps API key in `MAPS_API_KEY`. The script expects the Whisper model saved as `whisper_model(medium).pth`.
+`voice_navigation.py` is a tidied version of `Directional-pathfinding.ipynb`. It records a spoken destination, transcribes it with Whisper, finds an approximate location from the IP address, requests walking directions and speaks text aloud with gTTS. Set your own maps API key in `MAPS_API_KEY`.
 
 ## What we proposed
 
-The hackathon proposal also describes a smart glass camera, object detection with YOLO, path segmentation with U-Net, an LSTM to choose the next move, and audio or vibration cues. These are the design, and the script here doesn't join them together.
+The slides (`VelocityX_Kodikon-4.0.pdf`) also describe a smart glass camera, path segmentation with U-Net, an LSTM to choose the next move, and audio or vibration cues. These are the design, and the code here doesn't join them together.
 
 ## Future ideas
 
