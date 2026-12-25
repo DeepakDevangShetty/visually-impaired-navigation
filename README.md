@@ -22,7 +22,16 @@ These are early results from a hackathon prototype. At the best epoch (28) on th
 | --- | --- | --- | --- |
 | 0.84 | 0.05 | 0.08 | 0.06 |
 
-Precision looks high but recall is very low, so the model misses most of what it should find. It isn't ready to guide anyone yet.
+Per class, from the precision-recall curve:
+
+| Class | mAP50 |
+| --- | --- |
+| road | 0.12 |
+| footpath | 0.08 |
+| pothole | 0.07 |
+| shallow | 0.04 |
+
+Detection models don't have a single accuracy figure, and mAP50 (out of 1) is the closest summary. Precision looks high but recall is very low, so the model finds only around 5 in every 100 things it should. It isn't ready to guide anyone, and shouldn't be relied on for potholes or safety.
 
 ![Training and validation curves](trained_models/segmentation_runs/detect/train3/results.png)
 
@@ -34,7 +43,7 @@ Precision looks high but recall is very low, so the model misses most of what it
 
 ## Next steps for the model
 
-Start from pretrained `yolov8n.pt` weights, check the labels and class balance, and train again.
+A likely cause of the low scores is that the run was built from `yolov8n.yaml`, which suggests it trained from scratch, and 50 epochs is often too few for that without a lot of data. The next run should start from pretrained `yolov8n.pt` weights, after checking `data_config.yaml`, how consistently road and footpath were labelled, and how many pothole examples there are.
 
 ## Voice and directions
 
